@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 9 — Shop Stock Board</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="board">
+        <h1>Shop Stock Board</h1>
+
+        <!-- ---------- Buttons ---------- -->
+        <section class="toolbar">
+            <div class="btn-group">
+                <button type="button" class="btn btn-filter active" data-filter="all">All</button>
+                <button type="button" class="btn btn-filter" data-filter="inStock">In Stock</button>
+                <button type="button" class="btn btn-filter" data-filter="cheap">Cheap</button>
+                <button type="button" class="btn btn-filter" data-filter="expensive">Expensive</button>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn" id="sort-button">Sort</button>
+                <button type="button" class="btn btn-warning" id="discount-button">Discount 10%</button>
+                <button type="button" class="btn btn-dark" id="reset-button">Reset</button>
+            </div>
+        </section>
+
+        <!-- ---------- Bonus: category select ---------- -->
+        <div class="category-filter">
+            <label for="category-filter">Category</label>
+            <select id="category-filter">
+                <option value="">All categories</option>
+                <option value="electronics">electronics</option>
+                <option value="clothes">clothes</option>
+                <option value="food">food</option>
+            </select>
+        </div>
+
+        <!-- ---------- Products ---------- -->
+        <ul class="product-list" id="product-list"></ul>
+
+        <section class="summary">
+            <p>Products shown: <strong id="count"></strong></p>
+            <p>Total stock value: <strong id="total-value"></strong></p>
+            <p>Most expensive: <strong id="most-expensive"></strong></p>
+            <p class="status" id="status"></p>
+        </section>
+
+        <!-- ---------- Add product form ---------- -->
+        <form id="add-form" class="add-form" novalidate>
+            <h2>Add Product</h2>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Product name">
+                </div>
+
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="">-- Choose category --</option>
+                        <option value="electronics">electronics</option>
+                        <option value="clothes">clothes</option>
+                        <option value="food">food</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="price">Price</label>
+                    <input type="number" id="price" placeholder="EGP">
+                </div>
+
+                <div class="field">
+                    <label for="stock">Stock</label>
+                    <input type="number" id="stock" placeholder="0 - 1000">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add</button>
+
+            <ul class="form-errors" id="form-errors"></ul>
+        </form>
+    </main>
+</body>
+</html>

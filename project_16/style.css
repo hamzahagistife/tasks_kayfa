@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.board {
+    width: 100%;
+    max-width: 760px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 30px 28px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    padding: 9px 15px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #1e293b;
+    background-color: #e2e8f0;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #cbd5e1;
+}
+
+.btn.active {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-success {
+    color: #ffffff;
+    background-color: #16a34a;
+}
+
+.btn-success:hover {
+    background-color: #15803d;
+}
+
+.btn-danger {
+    color: #ffffff;
+    background-color: #dc2626;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-warning {
+    color: #78350f;
+    background-color: #fde68a;
+}
+
+.btn-warning:hover {
+    background-color: #fcd34d;
+}
+
+.btn-dark {
+    color: #ffffff;
+    background-color: #334155;
+}
+
+.btn-dark:hover {
+    background-color: #1e293b;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ---------- Category select (bonus) ---------- */
+
+.category-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.category-filter label {
+    margin: 0;
+}
+
+.category-filter select {
+    width: auto;
+    min-width: 180px;
+}
+
+/* ---------- Product list ---------- */
+
+.product-list {
+    list-style: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.product:last-child {
+    border-bottom: none;
+}
+
+.product-text {
+    font-size: 15px;
+}
+
+/* A product with stock 0 is shown in red. */
+.product.out-of-stock {
+    background-color: #fef2f2;
+}
+
+.product.out-of-stock .product-text {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.product-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---------- Summary ---------- */
+
+.summary {
+    margin: 18px 0 28px;
+    padding: 16px 18px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.status {
+    margin-top: 6px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.status.status-ok {
+    color: #15803d;
+}
+
+.status.status-warning {
+    color: #dc2626;
+}
+
+/* ---------- Add product form ---------- */
+
+.add-form {
+    border-top: 2px solid #e2e8f0;
+    padding-top: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e293b;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 9px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* The error message is shown under the form. */
+.form-errors {
+    list-style: none;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #dc2626;
+    line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+    .board {
+        padding: 24px 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
