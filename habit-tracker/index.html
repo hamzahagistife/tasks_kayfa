@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow | Habit Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="navbar app-navbar">
+        <div class="container">
+            <span class="navbar-brand"><i class="bi bi-fire"></i> HabitFlow</span>
+            <span class="navbar-text" id="today-text"></span>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <!-- Cards -->
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4">
+                <div class="stat-card">
+                    <i class="bi bi-check2-all stat-icon"></i>
+                    <div>
+                        <p class="stat-label">Done today</p>
+                        <h3 class="stat-value" id="done-today">0 / 0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="stat-card">
+                    <i class="bi bi-list-check stat-icon"></i>
+                    <div>
+                        <p class="stat-label">Number of habits</p>
+                        <h3 class="stat-value" id="habits-count">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="stat-card">
+                    <i class="bi bi-trophy stat-icon"></i>
+                    <div>
+                        <p class="stat-label">Best streak</p>
+                        <h3 class="stat-value" id="best-streak">0 days</h3>
+                        <p class="stat-note" id="best-name"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bonus: progress bar -->
+        <div class="box mb-4">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="fw-semibold">Today's progress</span>
+                <span class="fw-semibold" id="progress-text">0%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Today's progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form -->
+            <div class="col-12 col-lg-4">
+                <div class="box">
+                    <h5 class="box-title">New habit</h5>
+
+                    <form id="habit-form" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Habit name</label>
+                            <input type="text" class="form-control" id="name" placeholder="e.g. Read 10 pages">
+                            <div class="invalid-feedback" id="name-error"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category">
+                                <option value="">Choose a category</option>
+                                <option value="Health">Health</option>
+                                <option value="Fitness">Fitness</option>
+                                <option value="Learning">Learning</option>
+                                <option value="Mind">Mind</option>
+                                <option value="Work">Work</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="invalid-feedback" id="category-error"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-main w-100">Add habit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Habits -->
+            <div class="col-12 col-lg-8">
+                <div class="box">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div class="btn-group" role="group" aria-label="Filter habits">
+                            <button type="button" class="btn btn-filter active" data-filter="all">All</button>
+                            <button type="button" class="btn btn-filter" data-filter="done">Done</button>
+                            <button type="button" class="btn btn-filter" data-filter="notdone">Not done</button>
+                        </div>
+                        <button type="button" class="btn btn-new-day" id="new-day-btn">
+                            <i class="bi bi-sunrise"></i> Start a new day
+                        </button>
+                    </div>
+
+                    <ul class="habit-list" id="habit-list"></ul>
+
+                    <p class="empty-msg" id="empty-msg">No habits yet. Add your first one!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 small footer-text">HabitFlow &copy; 2026</footer>
+</body>
+</html>

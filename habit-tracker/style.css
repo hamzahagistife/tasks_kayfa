@@ -1,0 +1,287 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap");
+
+:root {
+    --main: #ea580c;
+    --main-dark: #c2410c;
+    --main-light: #ffedd5;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --bg: #fdf8f3;
+    --text: #292524;
+    --muted: #78716c;
+    --line: #f0e6dc;
+    --radius: 16px;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    font-weight: 500;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* navbar */
+.app-navbar {
+    background-color: #fff;
+    border-bottom: 3px solid var(--main);
+}
+
+.app-navbar .navbar-brand {
+    color: var(--main);
+    font-weight: 700;
+    font-size: 1.45rem;
+}
+
+.app-navbar .navbar-text {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+/* cards */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(120, 72, 30, 0.06);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--main-light);
+    color: var(--main);
+    font-size: 1.4rem;
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.stat-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* boxes */
+.box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(120, 72, 30, 0.06);
+}
+
+.box-title {
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 0.2rem rgba(234, 88, 12, 0.18);
+}
+
+.btn-main {
+    background-color: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-main:hover,
+.btn-main:focus {
+    background-color: var(--main-dark);
+    color: #fff;
+}
+
+/* progress (bonus) */
+.progress {
+    height: 14px;
+    border-radius: 20px;
+    background-color: var(--main-light);
+}
+
+.progress-bar {
+    background-color: var(--main);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.progress-bar.complete {
+    background-color: var(--green);
+}
+
+/* filter + new day buttons */
+.btn-filter {
+    border: 2px solid var(--line);
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.btn-filter:hover {
+    color: var(--main);
+}
+
+.btn-filter.active,
+.btn-filter.active:hover {
+    background-color: var(--main);
+    border-color: var(--main);
+    color: #fff;
+}
+
+.btn-new-day {
+    background-color: #fff7ed;
+    border: 2px solid var(--main-light);
+    color: var(--main-dark);
+    font-weight: 700;
+}
+
+.btn-new-day:hover {
+    background-color: var(--main-light);
+    color: var(--main-dark);
+}
+
+/* habit list */
+.habit-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+.habit-item:last-child {
+    border-bottom: none;
+}
+
+.habit-check {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    color: #d6d3d1;
+    font-size: 1.1rem;
+}
+
+.habit-item.is-done .habit-check {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.habit-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.habit-name {
+    margin: 0 0 4px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.habit-item.is-done .habit-name {
+    color: var(--muted);
+}
+
+.streak {
+    margin-left: 8px;
+    color: var(--main);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.habit-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.done-btn {
+    background-color: var(--main);
+    color: #fff;
+    font-weight: 700;
+}
+
+.done-btn:hover {
+    background-color: var(--main-dark);
+    color: #fff;
+}
+
+.done-btn:disabled {
+    background-color: var(--green-light);
+    border-color: var(--green-light);
+    color: var(--green);
+    opacity: 1;
+}
+
+.cat-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cat-health { background: #dcfce7; color: #166534; }
+.cat-fitness { background: #fee2e2; color: #991b1b; }
+.cat-learning { background: #dbeafe; color: #1e40af; }
+.cat-mind { background: #ede9fe; color: #5b21b6; }
+.cat-work { background: #fef3c7; color: #92400e; }
+.cat-other { background: #e7e5e4; color: #44403c; }
+
+.empty-msg {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 0 10px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.footer-text {
+    color: var(--muted);
+}
+
+@media (max-width: 576px) {
+    .box {
+        padding: 16px;
+    }
+
+    .habit-item {
+        flex-wrap: wrap;
+    }
+
+    .habit-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+    --main: #4f46e5;
+    --main-dark: #3730a3;
+    --night: #1e1b4b;
+    --gold: #f59e0b;
+    --bg: #f5f4fb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --radius: 16px;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+/* navbar */
+.app-navbar {
+    background-color: var(--night);
+}
+
+.app-navbar .navbar-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.app-navbar .navbar-brand i {
+    color: var(--gold);
+}
+
+.btn-random {
+    background-color: var(--gold);
+    color: var(--night);
+    font-weight: 600;
+    border-radius: 30px;
+    padding: 6px 16px;
+}
+
+.btn-random:hover,
+.btn-random:focus {
+    background-color: #fbbf24;
+    color: var(--night);
+}
+
+/* stat cards */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background-color: #eef2ff;
+    color: var(--main);
+    font-size: 1.4rem;
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.stat-value {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* form box */
+.box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+}
+
+.box-title {
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--main);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.2);
+}
+
+.btn-main {
+    background-color: var(--main);
+    color: #fff;
+    font-weight: 500;
+}
+
+.btn-main:hover,
+.btn-main:focus {
+    background-color: var(--main-dark);
+    color: #fff;
+}
+
+/* movie cards */
+.movie-card {
+    height: 100%;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(30, 27, 75, 0.07);
+    transition: transform 0.2s;
+}
+
+.movie-card:hover {
+    transform: translateY(-3px);
+}
+
+.poster {
+    position: relative;
+    height: 110px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #6366f1, #312e81);
+}
+
+.poster-letter {
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.genre-action { background: linear-gradient(135deg, #ef4444, #7f1d1d); }
+.genre-comedy { background: linear-gradient(135deg, #fbbf24, #c2410c); }
+.genre-drama { background: linear-gradient(135deg, #8b5cf6, #4c1d95); }
+.genre-horror { background: linear-gradient(135deg, #374151, #030712); }
+.genre-scifi { background: linear-gradient(135deg, #06b6d4, #1e3a8a); }
+.genre-animation { background: linear-gradient(135deg, #34d399, #0f766e); }
+
+.watched-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: #fff;
+    color: #15803d;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.movie-card.is-watched .watched-badge {
+    display: inline-block;
+}
+
+.movie-card.is-watched .poster {
+    filter: grayscale(0.6);
+}
+
+.movie-body {
+    padding: 14px 16px 16px;
+}
+
+.movie-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+    word-break: break-word;
+}
+
+.movie-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.movie-stars {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.empty-msg {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* random modal */
+.modal-content {
+    border-radius: var(--radius);
+}
+
+.random-title {
+    font-weight: 700;
+    color: var(--main);
+    word-break: break-word;
+}
+
+.footer-text {
+    color: var(--muted);
+}
+
+@media (max-width: 576px) {
+    .box {
+        padding: 16px;
+    }
+}
