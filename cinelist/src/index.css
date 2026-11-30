@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #15193a;
+  --color-velvet: #20264f;
+  --color-velvet-line: #343c72;
+  --color-marquee: #f5c451;
+  --color-screen: #eef0ff;
+  --color-dim: #9aa3d1;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-screen font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marquee;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Marquee bulbs around the hero title: the one decorative moment on the page */
+@keyframes bulb-chase {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.bulb {
+  animation: bulb-chase 1.6s ease-in-out infinite;
+}
